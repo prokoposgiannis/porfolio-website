@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths } from "astro";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import PageLayout from "@/layouts/PageLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { getProjects, type Project } from "@/lib/api";
+
+// One page per project, generated at build time from the API.
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.nextUrl }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<PageLayout title={`${project.title} | john prokopos`}>
+  <div
+    class="flex flex-grow flex-col lg:w-1/2 md:flex-row h-screen bg-gray-200 overflow-y-auto overflow-x-hidden px-16 pt-20 pb-12"
+  >
+    <div class="flex w-full pr-4">
+      <div class="relative w-full h-64 lg:h-full">
+        {
+          project.imageUrls[0] && (
+            <img
+              src={project.imageUrls[0]}
+              alt={`Screenshot of ${project.title}`}
+              class="absolute inset-0 w-full h-full object-contain object-top"
+            />
+          )
+        }
+      </div>
+    </div>
+    <div class="relative pl-4 flex flex-col w-full">
+      <h1 class="text-xl font-bold">{project.title}</h1>
+      <div class="mt-4">
+        {project.fullDescription.map((p) => <p class="text-justify pb-6">{p}</p>)}
+      </div>
+      <p class="italic text-gray-700">
+        <strong>Tools used:</strong>{" "}{project.tools}
+      </p>
+      <a href="/" aria-label="Back to home">
+        <Icon
+          icon={faArrowLeft}
+          class="absolute bottom-0 right-0 text-2xl px-4 text-black transition-transform duration-50 transform hover:scale-150"
+        />
+      </a>
+    </div>
+  </div>
+</PageLayout>

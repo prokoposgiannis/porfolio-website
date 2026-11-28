@@ -1,0 +1,27 @@
+---
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import Icon from "@/components/Icon.astro";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+
+interface Props {
+  showEmail?: boolean;
+}
+
+const { showEmail = false } = Astro.props;
+const iconClass = "user-select-none text-3xl px-4 text-gray-600 transition-transform duration-10 transform hover:scale-125";
+---
+
+{
+  SOCIAL_LINKS.map((s) => (
+    <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+      <Icon icon={s.icon} class={`${iconClass} ${s.hoverColor}`} />
+    </a>
+  ))
+}
+{
+  showEmail && (
+    <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email">
+      <Icon icon={faEnvelope} class={`${iconClass} hover:text-gray-900`} />
+    </a>
+  )
+}
