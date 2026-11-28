@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { sendContactMessage } from "@/lib/sendContactMessage";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -36,24 +37,10 @@ export default function ContactForm() {
 
   const sendEmail = async () => {
     try {
-      const response = await fetch("/api/send", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      // For later logging use
-      // const result = await response.json();
-
-      if (response.ok) {
-        setFormData({ name: "", email: "", message: "" });
-        setModalMessage("Sent!");
-        setSent(true);
-      } else {
-        throw new Error("Email sending failed");
-      }
+      await sendContactMessage(formData);
+      setFormData({ name: "", email: "", message: "" });
+      setModalMessage("Sent!");
+      setSent(true);
     } catch (error) {
       // For later logging use
       // return "Error sending email:", error;

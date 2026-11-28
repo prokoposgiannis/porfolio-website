@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -7,6 +7,7 @@
     <!-- On every build, write the OpenAPI spec to backend/openapi/PortfolioApi.json.
          The frontend generates its TypeScript types from that file (npm run api:types). -->
     <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../openapi</OpenApiDocumentsDirectory>
+    <UserSecretsId>03fa8bdc-ecd3-4fc0-92cc-599277bd0b09</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Resend" Version="0.29.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Email HTML templates are read at runtime, so they must ship with the app. -->
+    <Content Include="EmailTemplates/**/*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

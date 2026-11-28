@@ -8,7 +8,6 @@
     "start": "next start",
     "export": "next export",
     "lint": "next lint",
-    "email": "email dev --dir src/emails",
     "api:types": "openapi-typescript backend/openapi/PortfolioApi.json -o src/types/api.d.ts"
   },
   "dependencies": {
@@ -17,13 +16,9 @@
     "@fortawesome/free-brands-svg-icons": "^6.5.2",
     "@fortawesome/free-solid-svg-icons": "^6.5.2",
     "@fortawesome/react-fontawesome": "^0.2.2",
-    "@react-email/components": "^0.0.21",
-    "@react-email/render": "^0.0.16",
     "next": "14.2.4",
     "react": "^18",
-    "react-dom": "^18",
-    "react-email": "^2.1.5",
-    "resend": "^3.4.0"
+    "react-dom": "^18"
   },
   "devDependencies": {
     "eslint": "^8",

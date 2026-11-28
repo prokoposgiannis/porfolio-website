@@ -3,7 +3,7 @@
  * @typedef {import("@/types/api").components["schemas"]["ProjectDto"]} Project
  */
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5080").replace(/\/$/, "");
+import { API_URL } from "@/lib/api";
 
 /** @returns {Promise<Project[]>} */
 export async function fetchProjects() {

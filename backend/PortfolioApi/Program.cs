@@ -1,7 +1,10 @@
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using PortfolioApi.Contact;
 using PortfolioApi.Data;
+using Resend;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +13,29 @@ builder.Services.AddDbContext<PortfolioDbContext>(options =>
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
-    options.AddDefaultPolicy(policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().WithMethods("GET")));
+    options.AddDefaultPolicy(policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().WithMethods("GET", "POST")));
+
+// Contact form email via Resend. Secrets live outside the repo:
+// dev: `dotnet user-secrets set Resend:ApiToken <key>` and `dotnet user-secrets set Email:AdminTo <address>`,
+// prod: env vars Resend__ApiToken and Email__AdminTo.
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
+builder.Services.AddHttpClient<ResendClient>();
+builder.Services.Configure<ResendClientOptions>(o => o.ApiToken = builder.Configuration["Resend:ApiToken"] ?? "");
+builder.Services.AddTransient<IResend, ResendClient>();
+
+// Validates [Required], [EmailAddress], [MaxLength] etc. on endpoint parameters; invalid input returns 400.
+builder.Services.AddValidation();
+
+// At most 5 contact messages per IP every 10 minutes.
+// Behind a reverse proxy, enable forwarded headers so the client IP is the real one.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy(ContactEndpoints.RateLimitPolicy, http =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10) }));
+});
 
 // Numbers are plain JSON numbers (the default also accepts "1" strings, which shows up as integer|string in the spec).
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
@@ -26,6 +51,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors();
+app.UseRateLimiter();
 app.UseStaticFiles(); // serves wwwroot/images/*
 
 // Absolute base URL for image links. Set PublicBaseUrl in production (behind a proxy);
@@ -53,6 +79,8 @@ api.MapGet("/{slug}", async Task<Results<Ok<ProjectDto>, NotFound>> (string slug
 })
 .WithName("GetProjectBySlug")
 .WithSummary("One project by its URL slug (nextUrl).");
+
+app.MapContactEndpoints();
 
 app.Run();
 
