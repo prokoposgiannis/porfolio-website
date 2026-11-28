@@ -1,0 +1,64 @@
+[
+  {
+    "tools": "React, Node.js, Node-Canvas, instagram-private-api, Firebase's tools (Firestore, Firebase storage, scheduled functions and Firebase hosting)",
+    "fullDescription": [
+      "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers (https://www.instagram.com/smarter_bywords/).",
+      "The key process is fully automated and server-side, using a Node.js engine. Every day at 05:00 AM, a scheduled function is triggered. This function selects the next word in line, fetches the necessary components (word details and a background image stored in Firebase), creates the final image using Node-Canvas, and uploads it to Instagram via the instagram-private-api library.",
+      "GitHub repository: https://github.com/prokoposgiannis/smarterByWords"
+    ],
+    "index": 0,
+    "summary": "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers.",
+    "imageUrls": [
+      "/images/smbw.jpg"
+    ],
+    "nextUrl": "smarter-by-words",
+    "title": "Smarter by Words"
+  },
+  {
+    "index": 1,
+    "tools": "Node, Puppeteer, TypeScript, React, Next.js, Tailwind, Firebase's tools (Firestore and Firebase hosting)",
+    "nextUrl": "sans-ce-marat",
+    "title": "Sans ce Marat",
+    "fullDescription": [
+      "A website born out of my own needs after using Wikipedia's 'On This Day' feed and other similar apps. It is currently in the final stages of development, with its launch expected in December. It fetches data from Wikipedia's 'On This Day' feed and presents it in a more user-friendly and practical approach.",
+      "When browsing the original 'On This Day' feed, each sub-article is treated as a completely separate article, which can disrupt the flow of reading and make it difficult to engage with a topic in depth. From my personal experience, this approach can quickly diminish one's interest in deeper learning or lead to fatigue after reading just a single article in the feed.",
+      "This site treats each sub-article as a child of the main article by opening them in a popup window to preserve the context of the parent article. This approach allows users to feel that they explore a specific topic in more depth, rather than jumping to different articles. At any time, the user can close the popup and seamlessly return to the main articles on the page.",
+      "GitHub repositories for the website and the Node scraper: https://github.com/prokoposgiannis/sans-ce-marat-webapp, https://github.com/prokoposgiannis/wikipedia-on-this-day-scraper"
+    ],
+    "imageUrls": [
+      "/images/scm.png"
+    ],
+    "summary": "A website on progress fetching data from the Wikipedia's On This Day feed and presenting them with a more practical way."
+  },
+  {
+    "fullDescription": [
+      "This website showcases some of my past and all of my current projects, serving as my portfolio. It dynamically fetches data from an online database, eliminating the need for manual rebuilds and redeployments.",
+      "It is responsive across all screen sizes and through component composition, I have aimed to make the website as server-side rendered as possible.",
+      "GitHub repository: https://github.com/prokoposgiannis/porfolio-website"
+    ],
+    "title": "Portfolio Website",
+    "nextUrl": "portfolio-website",
+    "tools": "React, Next.js, Tailwind, Firebase's tools (Firestore, Firebase storage, Firebase hosting)",
+    "imageUrls": [
+      "/images/portfolio.png"
+    ],
+    "index": 2,
+    "summary": "A website showcasing some of my past and all of my current projects, serving as my portfolio."
+  },
+  {
+    "summary": "A ChatGPT clone sending the user's messages to OpenAI via its api and streaming back custom answers from the ChatGPT LLM.",
+    "tools": "React, Next.js, Tailwind, Mongo DB, openai-edge-stream, auth0",
+    "fullDescription": [
+      "A ChatGPT clone sending the user's messages to OpenAI via its api and streaming back custom answers from the ChatGPT LLM.",
+      "The customization is not a direct manipulation on the LLM, though, but rather a script which the LLM has to follow on its answers, which is a persona named John, and thus the name.",
+      "The project mimics the style and all basic original features, including user's authentication and history logs.",
+      "GitHub repository: https://github.com/prokoposgiannis/ChattyJohn"
+    ],
+    "index": 3,
+    "imageUrls": [
+      "/images/cj.png"
+    ],
+    "nextUrl": "chatty-john",
+    "title": "Chatty John"
+  }
+]
