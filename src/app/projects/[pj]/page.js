@@ -5,7 +5,7 @@ import TopBarLayout from "@/app/components/TopBarLayout";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
-import { fetchProjectFromFirestore } from "@/lib/fetchProjects";
+import { fetchProject } from "@/lib/fetchProjects";
 
 export default function ProjectPage({ params }) {
   const [project, setProject] = useState(null);
@@ -13,7 +13,7 @@ export default function ProjectPage({ params }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const fetchedProject = await fetchProjectFromFirestore(params.pj);
+        const fetchedProject = await fetchProject(params.pj);
         setProject(fetchedProject);
       } catch (error) {
         console.error("Error fetching project:", error);

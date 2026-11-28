@@ -1,25 +1,17 @@
-import { db } from "@/firebase/firebaseConfig";
-import { getDocs, collection, where, query } from "firebase/firestore";
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5080").replace(/\/$/, "");
 
-export async function fetchProjectsFromFirestore() {
-  const querySnapshot = await getDocs(collection(db, "projects"));
-  const data = [];
-  querySnapshot.forEach((doc) => {
-    data.push({ id: doc.id, ...doc.data() });
-  });
-  const sortedData = data.sort((a, b) => a.index - b.index);
-  return sortedData;
+export async function fetchProjects() {
+  const res = await fetch(`${API_URL}/api/projects`);
+  if (!res.ok) throw new Error(`Failed to fetch projects: ${res.status}`);
+  return res.json(); // already sorted by index
 }
 
-export async function fetchProjectFromFirestore(pj) {
-  const q = query(collection(db, "projects"), where("nextUrl", "==", pj));
-  const querySnapshot = await getDocs(q);
-  if (!querySnapshot.empty) {
-    const doc = querySnapshot.docs[0];
-    const data = { id: doc.id, ...doc.data() };
-    return data;
-  } else {
-    console.log("No matching document found");
+export async function fetchProject(slug) {
+  const res = await fetch(`${API_URL}/api/projects/${encodeURIComponent(slug)}`);
+  if (res.status === 404) {
+    console.log("No matching project found");
     return null;
   }
+  if (!res.ok) throw new Error(`Failed to fetch project: ${res.status}`);
+  return res.json();
 }

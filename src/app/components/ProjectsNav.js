@@ -3,7 +3,7 @@ import ProjectPage from "@/app/components/projects/ProjectPage";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { fetchProjectsFromFirestore } from "@/lib/fetchProjects";
+import { fetchProjects } from "@/lib/fetchProjects";
 import {
   faChevronLeft,
   faChevronRight,
@@ -16,7 +16,7 @@ export default function ProjectsNav() {
 
   useEffect(() => {
     async function fetchData() {
-      const data = await fetchProjectsFromFirestore();
+      const data = await fetchProjects();
       setProjects(data);
     }
     fetchData();
