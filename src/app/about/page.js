@@ -11,14 +11,14 @@ export default function ArticlesPage() {
           regarding mostly React and Next.js. As my background for the past few
           years was building mobile applications using React Native, what you’re
           seeing here is basically my first site, which is crafted with love,
-          endless searching and mugs of coffee, not just by copying a tutorial's
+          endless searching and mugs of coffee, not just by copying a tutorial’s
           code.
         </p>
         <p className="pb-6">
           The goal for this portfolio is not only to showcase my projects but
           also, through it, on the Articles tab, to share my thoughts on what
           I’ve learned, the problems I’ve encountered and overcome, or just
-          anything that I've found interesting in the process of building them.
+          anything that I’ve found interesting in the process of building them.
         </p>
         <p className="pb-6">
           If you find my work or any of my projects interesting, if you’d like
