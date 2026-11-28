@@ -25,7 +25,7 @@ export const EmailTemplate = ({ name }) => (
         <Section style={message}>
           <Img
             src={
-              "https://firebasestorage.googleapis.com/v0/b/portfolio-website-fd5dd.appspot.com/o/face.png?alt=media&token=3a18915d-7ad1-4158-a9f7-2bdd894bae7b"
+              `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://johnprokopos.com"}/face.png`
             }
             width="140"
             height="200"
