@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import PageLayout from "@/layouts/PageLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { formatDate, getArticles, readingTime, type Article } from "@/lib/articles";
+
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<PageLayout title={`${article.data.title} | john prokopos`}>
+  <article class="flex flex-col flex-grow mt-20 mb-12 mx-6 md:mx-auto md:w-full md:max-w-3xl">
+    <a href="/articles" aria-label="Back to articles" class="w-fit mb-6">
+      <Icon icon={faArrowLeft} class="text-2xl text-black transition-transform duration-50 transform hover:scale-150" />
+    </a>
+    <header class="mb-8">
+      <p class="text-sm text-gray-600">
+        <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+        {" · "}
+        {readingTime(article.body)}
+      </p>
+      <h1 class="text-3xl font-bold mt-1">{article.data.title}</h1>
+      <p class="mt-2 text-lg text-gray-700">{article.data.description}</p>
+    </header>
+    <div class="prose prose-gray max-w-none prose-pre:rounded-lg">
+      <Content />
+    </div>
+  </article>
+</PageLayout>
