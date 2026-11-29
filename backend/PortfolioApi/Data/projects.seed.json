@@ -1,64 +1,99 @@
 [
   {
+    "index": 0,
+    "nextUrl": "portfolio-website",
+    "title": "Portfolio Website",
+    "status": "active",
+    "summary": "A website showcasing my active and past projects, serving as my portfolio.",
+    "tools": "TypeScript, Astro, React, Tailwind, C# (.NET Minimal API), EF Core, SQLite, OpenAPI, Resend",
+    "imageUrls": [
+      "/images/portfolio.png"
+    ],
+    "fullDescription": [
+      "This website showcases my active and past projects, serving as my portfolio, along with articles on what I learn while building them.",
+      "The frontend is a static Astro site written in TypeScript: pages are generated at build time, and React is loaded only where something is interactive, such as this carousel and the contact form. The data comes from a small C# Minimal API backed by SQLite, which also sends the contact form emails.",
+      "The API publishes an OpenAPI spec on every build and the frontend types are generated from it, so both sides always agree on the shape of the data.",
+      "GitHub repository: https://github.com/prokoposgiannis/porfolio-website"
+    ]
+  },
+  {
+    "index": 1,
+    "nextUrl": "rally-counter",
+    "title": "Rally Counter",
+    "status": "active",
+    "summary": "A Garmin smartwatch app that counts your hits and rallies in racket sports like tennis, padel and beach tennis, using the watch's accelerometer.",
+    "tools": "Monkey C, Garmin Connect IQ SDK, accelerometer data, FIT custom fields",
+    "imageUrls": [
+      "/images/rally-counter.png"
+    ],
+    "fullDescription": [
+      "A Garmin smartwatch app that counts your hits and rallies in racket sports like tennis, padel and beach tennis. It reads the watch's accelerometer and detects each hit from the sharp movement of the wrist, so there is nothing to press while you play.",
+      "There are two modes: Solo counts only your own hits, for example against a wall, and With partner shows the length of the whole rally. A single press of a button resets the counter between rallies, while the workout keeps going and your best rally is kept.",
+      "Every session is saved in Garmin Connect as a workout, with your total hits, your own hits and your best rally as extra fields. The detection algorithm is covered by unit tests, and the sensitivity can be tuned on the court from a log the watch writes during play."
+    ]
+  },
+  {
+    "index": 2,
+    "nextUrl": "room-vocab",
+    "title": "Room Vocab",
+    "status": "active",
+    "summary": "A mixed reality app for Meta Quest that teaches you vocabulary in a foreign language from the objects in your own room. In progress.",
+    "tools": "Unity, C#, Meta Quest 3/3S (mixed reality), YOLO object detection, Python",
+    "imageUrls": [],
+    "fullDescription": [
+      "A mixed reality app for Meta Quest 3 and 3S that teaches you vocabulary in a foreign language from the objects in your own room. You look at an object, pinch, and its name appears above it in the language you are learning, with its article, the translation and an example sentence, which you also hear.",
+      "Object detection runs on the headset itself (YOLO) and the voices are pre-recorded, so the core of the app needs no server and has no cost per user. Your progress for each word is kept on the headset, ready for spaced-repetition quizzes.",
+      "This project is in progress."
+    ]
+  },
+  {
+    "index": 3,
+    "nextUrl": "smarter-by-words",
+    "title": "Smarter by Words",
+    "status": "discontinued",
+    "summary": "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers.",
     "tools": "React, Node.js, Node-Canvas, instagram-private-api, Firebase's tools (Firestore, Firebase storage, scheduled functions and Firebase hosting)",
+    "imageUrls": [
+      "/images/smbw.jpg"
+    ],
     "fullDescription": [
       "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers (https://www.instagram.com/smarter_bywords/).",
       "The key process is fully automated and server-side, using a Node.js engine. Every day at 05:00 AM, a scheduled function is triggered. This function selects the next word in line, fetches the necessary components (word details and a background image stored in Firebase), creates the final image using Node-Canvas, and uploads it to Instagram via the instagram-private-api library.",
       "GitHub repository: https://github.com/prokoposgiannis/smarterByWords"
-    ],
-    "index": 0,
-    "summary": "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers.",
-    "imageUrls": [
-      "/images/smbw.jpg"
-    ],
-    "nextUrl": "smarter-by-words",
-    "title": "Smarter by Words"
+    ]
   },
   {
-    "index": 1,
-    "tools": "Node, Puppeteer, TypeScript, React, Next.js, Tailwind, Firebase's tools (Firestore and Firebase hosting)",
+    "index": 4,
     "nextUrl": "sans-ce-marat",
     "title": "Sans ce Marat",
+    "status": "discontinued",
+    "summary": "A website on progress fetching data from the Wikipedia's On This Day feed and presenting them with a more practical way.",
+    "tools": "Node, Puppeteer, TypeScript, React, Next.js, Tailwind, Firebase's tools (Firestore and Firebase hosting)",
+    "imageUrls": [
+      "/images/scm.png"
+    ],
     "fullDescription": [
       "A website born out of my own needs after using Wikipedia's 'On This Day' feed and other similar apps. It is currently in the final stages of development, with its launch expected in December. It fetches data from Wikipedia's 'On This Day' feed and presents it in a more user-friendly and practical approach.",
       "When browsing the original 'On This Day' feed, each sub-article is treated as a completely separate article, which can disrupt the flow of reading and make it difficult to engage with a topic in depth. From my personal experience, this approach can quickly diminish one's interest in deeper learning or lead to fatigue after reading just a single article in the feed.",
       "This site treats each sub-article as a child of the main article by opening them in a popup window to preserve the context of the parent article. This approach allows users to feel that they explore a specific topic in more depth, rather than jumping to different articles. At any time, the user can close the popup and seamlessly return to the main articles on the page.",
       "GitHub repositories for the website and the Node scraper: https://github.com/prokoposgiannis/sans-ce-marat-webapp, https://github.com/prokoposgiannis/wikipedia-on-this-day-scraper"
-    ],
-    "imageUrls": [
-      "/images/scm.png"
-    ],
-    "summary": "A website on progress fetching data from the Wikipedia's On This Day feed and presenting them with a more practical way."
+    ]
   },
   {
-    "fullDescription": [
-      "This website showcases some of my past and all of my current projects, serving as my portfolio. It dynamically fetches data from an online database, eliminating the need for manual rebuilds and redeployments.",
-      "It is responsive across all screen sizes and through component composition, I have aimed to make the website as server-side rendered as possible.",
-      "GitHub repository: https://github.com/prokoposgiannis/porfolio-website"
-    ],
-    "title": "Portfolio Website",
-    "nextUrl": "portfolio-website",
-    "tools": "React, Next.js, Tailwind, Firebase's tools (Firestore, Firebase storage, Firebase hosting)",
-    "imageUrls": [
-      "/images/portfolio.png"
-    ],
-    "index": 2,
-    "summary": "A website showcasing some of my past and all of my current projects, serving as my portfolio."
-  },
-  {
+    "index": 5,
+    "nextUrl": "chatty-john",
+    "title": "Chatty John",
+    "status": "discontinued",
     "summary": "A ChatGPT clone sending the user's messages to OpenAI via its api and streaming back custom answers from the ChatGPT LLM.",
     "tools": "React, Next.js, Tailwind, Mongo DB, openai-edge-stream, auth0",
+    "imageUrls": [
+      "/images/cj.png"
+    ],
     "fullDescription": [
       "A ChatGPT clone sending the user's messages to OpenAI via its api and streaming back custom answers from the ChatGPT LLM.",
       "The customization is not a direct manipulation on the LLM, though, but rather a script which the LLM has to follow on its answers, which is a persona named John, and thus the name.",
       "The project mimics the style and all basic original features, including user's authentication and history logs.",
       "GitHub repository: https://github.com/prokoposgiannis/ChattyJohn"
-    ],
-    "index": 3,
-    "imageUrls": [
-      "/images/cj.png"
-    ],
-    "nextUrl": "chatty-john",
-    "title": "Chatty John"
+    ]
   }
 ]

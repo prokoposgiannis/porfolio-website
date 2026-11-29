@@ -245,7 +245,8 @@
           "summary",
           "fullDescription",
           "tools",
-          "imageUrls"
+          "imageUrls",
+          "status"
         ],
         "type": "object",
         "properties": {
@@ -280,8 +281,17 @@
             "items": {
               "type": "string"
             }
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
           }
         }
+      },
+      "ProjectStatus": {
+        "enum": [
+          "active",
+          "discontinued"
+        ]
       }
     }
   },

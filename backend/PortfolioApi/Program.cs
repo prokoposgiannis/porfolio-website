@@ -93,7 +93,8 @@ record ProjectDto(
     string Summary,
     List<string> FullDescription,
     string Tools,
-    List<string> ImageUrls)
+    List<string> ImageUrls,
+    ProjectStatus Status)
 {
     public static ProjectDto From(Project p, string baseUrl) => new(
         p.Id,
@@ -103,5 +104,6 @@ record ProjectDto(
         p.Summary,
         p.FullDescription,
         p.Tools,
-        p.ImageUrls.Select(u => u.StartsWith('/') ? baseUrl + u : u).ToList());
+        p.ImageUrls.Select(u => u.StartsWith('/') ? baseUrl + u : u).ToList(),
+        p.Status);
 }

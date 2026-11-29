@@ -3,6 +3,7 @@
 import type { components } from "@/types/api";
 
 export type Project = components["schemas"]["ProjectDto"];
+export type ProjectStatus = components["schemas"]["ProjectStatus"];
 export type ContactRequest = components["schemas"]["ContactRequest"];
 
 export const API_URL = (import.meta.env.PUBLIC_API_URL ?? "http://localhost:5080").replace(/\/$/, "");

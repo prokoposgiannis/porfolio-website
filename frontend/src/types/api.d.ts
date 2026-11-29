@@ -94,7 +94,10 @@ export interface components {
             fullDescription: string[];
             tools: string;
             imageUrls: string[];
+            status: components["schemas"]["ProjectStatus"];
         };
+        /** @enum {unknown} */
+        ProjectStatus: "active" | "discontinued";
     };
     responses: never;
     parameters: never;
