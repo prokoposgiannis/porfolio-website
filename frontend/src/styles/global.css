@@ -1,4 +1,13 @@
 @tailwind base;
+
+/* Handwritten font for the contents of the projects folder (Tailwind: font-hand). */
+@font-face {
+  font-family: "MyHand";
+  src: url("../assets/fonts/MyHand-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -27,5 +36,60 @@ body {
   }
   .bg-gradient-to-transparent {
     background: linear-gradient(to bottom, rgba(31, 41, 55, 1) 30%, rgba(229, 231, 235, 0));
+  }
+}
+
+/* Folder tabs above the projects panel: a trapezoid with rounded top corners,
+   drawn by a pseudo-element so the label itself stays upright. */
+@layer components {
+  .folder-tab {
+    position: relative;
+    z-index: 0;
+  }
+  .folder-tab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0.75rem 0.75rem 0 0;
+    background-color: var(--folder-tab-bg);
+    transform: perspective(0.6em) rotateX(2.2deg);
+    transform-origin: bottom;
+    transition: background-color 100ms;
+  }
+  /* Depth without a drop shadow: the sheet is shaded on its own left and bottom edges,
+     with a faint highlight on the top and right, like light falling from the top right. */
+  .folder-sheet {
+    box-shadow:
+      inset 6px -6px 10px -4px rgb(110 65 35 / 0.28),
+      inset 2px -2px 0 rgb(110 65 35 / 0.12),
+      inset -1px 1px 0 rgb(255 255 255 / 0.55);
+  }
+  /* The selected tab carries the sheet's top highlight. It reaches a few px down over the sheet,
+     so no sub-pixel gap lets the darker back sheet show through as a line at its base. */
+  .folder-tab-selected::before {
+    bottom: -6px;
+    box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.55);
+  }
+  /* Only the leftmost tab sits on the sheet's left edge, so only it continues that edge's shading
+     (on a tab further right the shading would stop abruptly where the tab meets the sheet). */
+  /* A gradient rather than an inset box-shadow: the shadow's negative spread also darkened
+     the tab's bottom edge, which showed as a band where the tab meets the sheet. */
+  .folder-tab-selected:first-child::before {
+    background-image: linear-gradient(
+      to right,
+      rgb(110 65 35 / 0.3) 0 2px,
+      rgb(110 65 35 / 0.18) 2px,
+      rgb(110 65 35 / 0) 10px
+    );
+  }
+  .folder-tab-selected {
+    --folder-tab-bg: theme("colors.folder.front");
+  }
+  .folder-tab-idle {
+    --folder-tab-bg: theme("colors.folder.back");
+  }
+  .folder-tab-idle.folder-tab-hovered {
+    --folder-tab-bg: theme("colors.folder.hover");
   }
 }
