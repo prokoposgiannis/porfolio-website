@@ -37,7 +37,7 @@ export default function ProjectsCarousel({ projects }: Props) {
 
   return (
     <>
-      <div className="absolute left-0 flex h-full items-center justify-center">
+      <div className="absolute left-0 z-10 flex h-full items-center justify-center">
         <button type="button" aria-label="Previous project" disabled={isFirst} onClick={() => go(-1)}>
           <FontAwesomeIcon icon={faChevronLeft} className={arrowClass(isFirst)} />
         </button>
@@ -70,7 +70,7 @@ export default function ProjectsCarousel({ projects }: Props) {
         </div>
       </div>
 
-      <div className="absolute right-0 flex h-full items-center justify-center">
+      <div className="absolute right-0 z-10 flex h-full items-center justify-center">
         <button type="button" aria-label="Next project" disabled={isLast} onClick={() => go(1)}>
           <FontAwesomeIcon icon={faChevronRight} className={arrowClass(isLast)} />
         </button>
