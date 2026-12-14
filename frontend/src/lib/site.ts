@@ -1,7 +1,6 @@
 import { faFacebook, faGithub, faLinkedin, faSquareInstagram } from "@fortawesome/free-brands-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
-/** Public contact address, shown on the site (mail icon, contact form error). */
 export const CONTACT_EMAIL = "giannisprokopos@gmail.com";
 
 export interface SocialLink {

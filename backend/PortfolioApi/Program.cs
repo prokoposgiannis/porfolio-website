@@ -15,18 +15,13 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().WithMethods("GET", "POST")));
 
-// Contact form email via Resend. Secrets live outside the repo:
-// dev: `dotnet user-secrets set Resend:ApiToken <key>` and `dotnet user-secrets set Email:AdminTo <address>`,
-// prod: env vars Resend__ApiToken and Email__AdminTo.
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddHttpClient<ResendClient>();
 builder.Services.Configure<ResendClientOptions>(o => o.ApiToken = builder.Configuration["Resend:ApiToken"] ?? "");
 builder.Services.AddTransient<IResend, ResendClient>();
 
-// Validates [Required], [EmailAddress], [MaxLength] etc. on endpoint parameters; invalid input returns 400.
 builder.Services.AddValidation();
 
-// At most 5 contact messages per IP every 10 minutes.
 // Behind a reverse proxy, enable forwarded headers so the client IP is the real one.
 builder.Services.AddRateLimiter(options =>
 {
@@ -37,9 +32,9 @@ builder.Services.AddRateLimiter(options =>
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10) }));
 });
 
-// Numbers are plain JSON numbers (the default also accepts "1" strings, which shows up as integer|string in the spec).
+// The default also accepts "1" strings, which shows up as integer|string in the OpenAPI spec.
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
-builder.Services.AddOpenApi(); // spec at /openapi/v1.json, also written to backend/openapi on build
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
@@ -52,10 +47,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors();
 app.UseRateLimiter();
-app.UseStaticFiles(); // serves wwwroot/images/*
+app.UseStaticFiles();
 
-// Absolute base URL for image links. Set PublicBaseUrl in production (behind a proxy);
-// otherwise it falls back to the host the request came in on.
+// Behind a proxy the request host is not the public one, so production sets PublicBaseUrl.
 string BaseUrl(HttpRequest req) =>
     (app.Configuration["PublicBaseUrl"] ?? $"{req.Scheme}://{req.Host}").TrimEnd('/');
 
@@ -84,7 +78,7 @@ app.MapContactEndpoints();
 
 app.Run();
 
-// Field names match what the Next.js frontend already uses (former Firestore document shape).
+// Field names keep the shape of the former Firestore documents.
 record ProjectDto(
     int Id,
     int Index,

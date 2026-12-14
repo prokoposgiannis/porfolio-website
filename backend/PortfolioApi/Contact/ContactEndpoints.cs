@@ -6,7 +6,6 @@ using Resend;
 
 namespace PortfolioApi.Contact;
 
-/// <summary>A message sent from the contact form on the site.</summary>
 public record ContactRequest(
     [property: Required, EmailAddress, MaxLength(254)] string Email,
     [property: Required, MinLength(1), MaxLength(5000)] string Message,
@@ -60,7 +59,6 @@ public static class ContactEndpoints
 
         try
         {
-            // Thank-you email to the visitor (template exported from the old React Email component).
             var template = await File.ReadAllTextAsync(
                 Path.Combine(env.ContentRootPath, "EmailTemplates", "thank-you.html"), ct);
 
@@ -74,7 +72,6 @@ public static class ContactEndpoints
                     .Replace("{{name}}", WebUtility.HtmlEncode(name)),
             }, ct);
 
-            // Notification to the site owner; "Reply" goes straight to the visitor.
             await resend.EmailSendAsync(new EmailMessage
             {
                 From = email.From,

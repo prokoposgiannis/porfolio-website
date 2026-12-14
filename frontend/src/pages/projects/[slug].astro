@@ -5,7 +5,6 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import Icon from "@/components/Icon.astro";
 import { getProjects, type Project } from "@/lib/api";
 
-// One page per project, generated at build time from the API.
 export const getStaticPaths = (async () => {
   const projects = await getProjects();
   return projects.map((project) => ({ params: { slug: project.nextUrl }, props: { project } }));

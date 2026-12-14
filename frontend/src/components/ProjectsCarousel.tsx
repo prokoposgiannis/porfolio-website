@@ -1,4 +1,3 @@
-// Interactive island: steps through the projects on the home page.
 import { useState } from "react";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -25,7 +24,6 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
   const [tab, setTab] = useState<ProjectStatus>("active");
   const [current, setCurrent] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
-  // Hovering the back tab lights up the whole back sheet, not only the tab.
   const [backHovered, setBackHovered] = useState(false);
 
   const projects = allProjects.filter((p) => p.status === tab);
@@ -34,7 +32,6 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
   const isLast = current === projects.length - 1;
   const project = projects[current];
 
-  // Fade out, change what is shown, fade back in.
   const fade = (change: () => void) => {
     setTransitioning(true);
     setTimeout(() => {
@@ -99,7 +96,6 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
           </div>
         )}
 
-        {/* The back sheet of the folder: peeks out above the panel and carries the other tab. */}
         <div
           aria-hidden="true"
           className={`absolute inset-x-0 -top-2 h-16 rounded-2xl transition-colors duration-100 ${

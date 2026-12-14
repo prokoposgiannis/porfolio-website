@@ -11,12 +11,10 @@ export default {
         hand: ['"MyHand"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        // Manila file folder for the projects panel on the home page.
         folder: {
           front: "#e0c2ac",
           back: "#c9a58b",
           hover: "#d5b39b",
-          // earlier options: manila #f3e0b3 / #e0c285 / #ead19c, gray #f3f4f6 / #d1d5db / #e5e7eb
         },
       },
       spacing: {

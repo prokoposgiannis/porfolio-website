@@ -1,6 +1,5 @@
 @tailwind base;
 
-/* Handwritten font for the contents of the projects folder (Tailwind: font-hand). */
 @font-face {
   font-family: "MyHand";
   src: url("../assets/fonts/MyHand-Regular.woff2") format("woff2");
@@ -36,8 +35,7 @@ body {
   }
 }
 
-/* Folder tabs above the projects panel: a trapezoid with rounded top corners,
-   drawn by a pseudo-element so the label itself stays upright. */
+/* The tab shape is drawn on ::before so the perspective transform does not distort the label. */
 @layer components {
   .folder-tab {
     position: relative;
@@ -54,24 +52,18 @@ body {
     transform-origin: bottom;
     transition: background-color 100ms;
   }
-  /* Depth without a drop shadow: the sheet is shaded on its own left and bottom edges,
-     with a faint highlight on the top and right, like light falling from the top right. */
   .folder-sheet {
     box-shadow:
       inset 6px -6px 10px -4px rgb(110 65 35 / 0.28),
       inset 2px -2px 0 rgb(110 65 35 / 0.12),
       inset -1px 1px 0 rgb(255 255 255 / 0.55);
   }
-  /* The selected tab carries the sheet's top highlight. It reaches a few px down over the sheet,
-     so no sub-pixel gap lets the darker back sheet show through as a line at its base. */
+  /* Overlaps the sheet so the darker back sheet cannot show through a sub-pixel gap at the tab's base. */
   .folder-tab-selected::before {
     bottom: -6px;
     box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.55);
   }
-  /* Only the leftmost tab sits on the sheet's left edge, so only it continues that edge's shading
-     (on a tab further right the shading would stop abruptly where the tab meets the sheet). */
-  /* A gradient rather than an inset box-shadow: the shadow's negative spread also darkened
-     the tab's bottom edge, which showed as a band where the tab meets the sheet. */
+  /* Not an inset box-shadow like the sheet: its negative spread also darkens the tab's base. */
   .folder-tab-selected:first-child::before {
     background-image: linear-gradient(
       to right,

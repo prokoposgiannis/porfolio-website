@@ -1,4 +1,3 @@
-// Interactive island: the contact form. Sends to the C# API (POST /api/contact).
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { sendContactMessage, type ContactRequest } from "@/lib/api";
 import { CONTACT_EMAIL } from "@/lib/site";

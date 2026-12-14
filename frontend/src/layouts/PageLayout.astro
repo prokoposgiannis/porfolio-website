@@ -14,7 +14,6 @@ const links = [
   { href: "/contact", label: "contact" },
 ];
 
-// The link of the current section ("/projects/x" counts as home, "/articles/x" as articles).
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) =>
   href === "/" ? path === "/" || path.startsWith("/projects") : path === href || path.startsWith(`${href}/`);

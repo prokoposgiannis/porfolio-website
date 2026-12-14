@@ -4,9 +4,7 @@ namespace PortfolioApi.Data;
 
 public static class SeedData
 {
-    // Creates the SQLite database on first run and fills it from Data/projects.seed.json
-    // (exported from the old Firestore "projects" collection). Does nothing if data already exists:
-    // after changing the seed or the model, delete Data/portfolio.db and run again.
+    // Seeds only an empty database: after changing the seed or the model, delete Data/portfolio.db.
     public static async Task InitializeAsync(IServiceProvider services, IWebHostEnvironment env)
     {
         using var scope = services.CreateScope();
