@@ -57,12 +57,8 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
     });
   };
 
-  const arrowClass = (disabled: boolean) =>
-    `user-select-none text-xl ${
-      disabled
-        ? "text-gray-400"
-        : "transform transition-transform duration-50 hover:scale-150 text-black cursor-pointer"
-    }`;
+  const arrowClass =
+    "user-select-none text-xl transform transition-transform duration-50 hover:scale-150 text-black cursor-pointer";
 
   return (
     <>
@@ -95,19 +91,13 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
       </div>
 
       <div className="relative flex flex-grow min-h-0">
-        <div className="absolute left-0 z-10 flex h-full items-center justify-center">
-          <button
-            type="button"
-            aria-label="Previous project"
-            disabled={isFirst}
-            onClick={() => go(-1)}
-          >
-            <FontAwesomeIcon
-              icon={faChevronLeft}
-              className={arrowClass(isFirst)}
-            />
-          </button>
-        </div>
+        {!isFirst && (
+          <div className="absolute left-0 z-10 flex h-full items-center justify-center">
+            <button type="button" aria-label="Previous project" onClick={() => go(-1)}>
+              <FontAwesomeIcon icon={faChevronLeft} className={arrowClass} />
+            </button>
+          </div>
+        )}
 
         {/* The back sheet of the folder: peeks out above the panel and carries the other tab. */}
         <div
@@ -157,19 +147,13 @@ export default function ProjectsCarousel({ projects: allProjects }: Props) {
           </div>
         </div>
 
-        <div className="absolute right-0 z-10 flex h-full items-center justify-center">
-          <button
-            type="button"
-            aria-label="Next project"
-            disabled={isLast}
-            onClick={() => go(1)}
-          >
-            <FontAwesomeIcon
-              icon={faChevronRight}
-              className={arrowClass(isLast)}
-            />
-          </button>
-        </div>
+        {!isLast && (
+          <div className="absolute right-0 z-10 flex h-full items-center justify-center">
+            <button type="button" aria-label="Next project" onClick={() => go(1)}>
+              <FontAwesomeIcon icon={faChevronRight} className={arrowClass} />
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

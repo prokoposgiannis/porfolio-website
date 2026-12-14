@@ -83,6 +83,12 @@ body {
       rgb(110 65 35 / 0) 10px
     );
   }
+  .folder-tab:first-child::before {
+    transform-origin: left bottom;
+  }
+  .folder-tab:last-child::before {
+    transform-origin: right bottom;
+  }
   .folder-tab-selected {
     --folder-tab-bg: theme("colors.folder.front");
   }
