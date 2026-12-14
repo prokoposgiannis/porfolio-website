@@ -1,0 +1,33 @@
+# Fly.io config for the API. Deployed by .github/workflows/deploy-api.yml.
+# Secrets (fly secrets set): Resend__ApiToken, Email__AdminTo.
+app = "johnprokopos-api"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ASPNETCORE_ENVIRONMENT = "Production"
+  # Fly's proxy sits in front of the app: trust X-Forwarded-For so rate limiting sees the real client IP.
+  ASPNETCORE_FORWARDEDHEADERS_ENABLED = "true"
+  PublicBaseUrl = "https://api.johnprokopos.com"
+  Cors__AllowedOrigins__0 = "https://johnprokopos.com"
+  Cors__AllowedOrigins__1 = "https://www.johnprokopos.com"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/projects"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

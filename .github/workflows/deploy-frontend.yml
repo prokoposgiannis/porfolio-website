@@ -1,0 +1,61 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+      BUILD_API_URL: http://localhost:5080
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Project pages are generated from the API at build time. It runs from this commit's seed,
+      # with image URLs pointing at the public API.
+      - name: Start API
+        working-directory: backend/PortfolioApi
+        env:
+          ASPNETCORE_URLS: http://localhost:5080
+          PublicBaseUrl: ${{ vars.PUBLIC_API_URL }}
+        run: |
+          dotnet build -c Release -p:OpenApiGenerateDocuments=false
+          nohup dotnet run -c Release --no-build --no-launch-profile > api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:5080/api/projects > /dev/null && exit 0
+            sleep 2
+          done
+          cat api.log
+          exit 1
+
+      - name: Build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy frontend/dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
