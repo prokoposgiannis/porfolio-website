@@ -1,0 +1,27 @@
+name: portfolio
+
+services:
+  api:
+    build: ./src
+    image: portfolio-api
+    container_name: portfolio-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Trust Caddy's X-Forwarded-For, so the contact form's rate limit sees the visitor's IP.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      PublicBaseUrl: https://portfolio-api.giannisprokopos.com
+      Logging__LogLevel__Microsoft.EntityFrameworkCore: Warning
+      Cors__AllowedOrigins__0: https://giannisprokopos.com
+      Cors__AllowedOrigins__1: https://www.giannisprokopos.com
+    networks: [web]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/projects HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  web:
+    external: true

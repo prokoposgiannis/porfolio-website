@@ -69,3 +69,23 @@ npm run build                  # type-checks (astro check), then builds to dist/
 ```
 
 The API must be running during the build.
+
+## Deployment
+
+The API runs in Docker on a Hetzner server, next to other apps: a shared Caddy (`/srv/platform`) handles
+https and forwards `portfolio-api.giannisprokopos.com` to the container. The app lives in `/srv/apps/portfolio`.
+
+One-time setup:
+
+1. DNS: an `A` record `portfolio-api` pointing to the server's IP (in Cloudflare: *DNS only*).
+2. On the server, create `/srv/apps/portfolio/.env` with the values of [`deploy/.env.example`](deploy/.env.example).
+3. Locally, copy `deploy/deploy.env.example` to `deploy/deploy.env` and fill it in.
+
+Then, to deploy the last commit:
+
+```bash
+deploy/deploy.sh
+```
+
+The database is recreated from `projects.seed.json` in every new container, so to change projects,
+edit the seed, commit and deploy.

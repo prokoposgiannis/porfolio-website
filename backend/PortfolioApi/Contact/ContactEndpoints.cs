@@ -13,7 +13,7 @@ public record ContactRequest(
 
 public class EmailOptions
 {
-    /// <summary>Sender, e.g. "John Prokopos &lt;noreply@johnprokopos.com&gt;". Must be on a domain verified in Resend.</summary>
+    /// <summary>Sender, e.g. "John Prokopos &lt;noreply@giannisprokopos.com&gt;". Must be on a domain verified in Resend.</summary>
     public string From { get; set; } = "";
 
     /// <summary>Where new contact-form messages are delivered. Set via user-secrets / env var, not in the repo.</summary>
