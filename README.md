@@ -49,7 +49,8 @@ dotnet user-secrets set Email:AdminTo "<where contact messages go>"
 Production env vars: `Resend__ApiToken`, `Email__AdminTo`. Other settings are in
 `backend/PortfolioApi/appsettings.json` (`Email:From` must be on a domain verified in Resend).
 
-Frontend: `PUBLIC_API_URL` (see `frontend/.env.example`), defaults to `http://localhost:5080`.
+Frontend: `PUBLIC_API_URL`, defaults to `http://localhost:5080` in dev. Production builds use the live API
+(`frontend/.env.production`).
 
 ## API types
 
@@ -68,9 +69,17 @@ cd frontend
 npm run build                  # type-checks (astro check), then builds to dist/
 ```
 
-The API must be running during the build.
+The build reads the projects from the live API.
 
 ## Deployment
+
+### Website
+
+Cloudflare Pages builds and publishes the site on every push to `main` (root directory `frontend`,
+build command `npm run build`, output `dist`). After deploying the API with changed projects, rebuild the site:
+Cloudflare dashboard → the Pages project → *Deployments* → *Retry deployment*.
+
+### API
 
 The API runs in Docker on a Hetzner server, next to other apps: a shared Caddy (`/srv/platform`) handles
 https and forwards `portfolio-api.giannisprokopos.com` to the container. The app lives in `/srv/apps/portfolio`.
