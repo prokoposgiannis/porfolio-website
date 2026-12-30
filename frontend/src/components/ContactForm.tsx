@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 type FormData = Required<{ [K in keyof ContactRequest]: string }>;
 
-const EMPTY: FormData = { name: "", email: "", message: "" };
+const EMPTY: FormData = { name: "", email: "", message: "", website: "" };
 
 const fieldClass = (invalid: boolean) =>
   `w-full px-3 py-2 border ${
@@ -37,6 +37,7 @@ export default function ContactForm() {
         email: formData.email,
         message: formData.message,
         name: formData.name === "" ? null : formData.name,
+        website: formData.website === "" ? null : formData.website,
       });
       setFormData(EMPTY);
       setStatus("Sent!");
@@ -87,6 +88,18 @@ export default function ContactForm() {
             value={formData.message}
             onChange={handleChange}
             className={fieldClass(isFieldEmpty)}
+          />
+        </div>
+        <div aria-hidden="true" className="absolute -left-[9999px]">
+          <label htmlFor="website">Leave this field empty</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website}
+            onChange={handleChange}
           />
         </div>
         <div className="text-center">

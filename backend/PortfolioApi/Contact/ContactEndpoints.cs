@@ -9,7 +9,8 @@ namespace PortfolioApi.Contact;
 public record ContactRequest(
     [property: Required, EmailAddress, MaxLength(254)] string Email,
     [property: Required, MinLength(1), MaxLength(5000)] string Message,
-    [property: MaxLength(100)] string? Name = null);
+    [property: MaxLength(100)] string? Name = null,
+    [property: MaxLength(500)] string? Website = null);
 
 public class EmailOptions
 {
@@ -48,6 +49,13 @@ public static class ContactEndpoints
         ILogger<ContactRequest> logger,
         CancellationToken ct)
     {
+        // Hidden in the form, so only bots fill it in. Answering as if it was sent keeps them from adapting.
+        if (!string.IsNullOrWhiteSpace(request.Website))
+        {
+            logger.LogInformation("Contact message ignored as spam");
+            return TypedResults.NoContent();
+        }
+
         var email = options.Value;
         if (string.IsNullOrWhiteSpace(email.AdminTo))
         {

@@ -5,7 +5,10 @@ import { formatDate, getArticles, readingTime } from "@/lib/articles";
 const articles = await getArticles();
 ---
 
-<PageLayout title="Articles | john prokopos">
+<PageLayout
+  title="Articles | john prokopos"
+  description="Articles by John Prokopos on building mobile apps, web apps and websites."
+>
   <div class="flex flex-col flex-grow mt-20 mb-12 mx-12 md:mx-60">
     <h1 class="font-bold text-2xl pb-5 text-center">Articles</h1>
     {

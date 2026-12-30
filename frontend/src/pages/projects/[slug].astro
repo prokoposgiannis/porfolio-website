@@ -17,7 +17,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<PageLayout title={`${project.title} | john prokopos`}>
+<PageLayout title={`${project.title} | john prokopos`} description={project.summary}>
   <div
     class="flex flex-grow flex-col lg:w-1/2 md:flex-row h-screen bg-gray-200 overflow-y-auto overflow-x-hidden px-16 pt-20 pb-12"
   >

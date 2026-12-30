@@ -152,6 +152,13 @@
               "null",
               "string"
             ]
+          },
+          "website": {
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

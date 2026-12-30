@@ -19,7 +19,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 
-<PageLayout title={`${article.data.title} | john prokopos`}>
+<PageLayout title={`${article.data.title} | john prokopos`} description={article.data.description}>
   <article class="flex flex-col flex-grow mt-20 mb-12 mx-6 md:mx-auto md:w-full md:max-w-3xl">
     <a href="/articles" aria-label="Back to articles" class="w-fit mb-6">
       <Icon icon={faArrowLeft} class="text-2xl text-black transition-transform duration-50 transform hover:scale-150" />

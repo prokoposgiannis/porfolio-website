@@ -63,6 +63,7 @@ export interface components {
             email: string;
             message: string;
             name?: null | string;
+            website?: null | string;
         };
         HttpValidationProblemDetails: {
             type?: null | string;
