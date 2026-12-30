@@ -114,7 +114,7 @@ function PastWords({ todayId }: { todayId: number }) {
                     word.id === activeId ? "bg-gray-300" : ""
                   }`}
                 >
-                  <span className="min-w-0 break-words font-serif text-lg">{word.word}</span>
+                  <span className="min-w-0 break-words text-lg">{word.word}</span>
                   <time lang="en" dateTime={word.publishedOn} className="shrink-0 text-sm text-gray-500">
                     {formatWordDate(word.publishedOn)}
                   </time>
@@ -135,7 +135,7 @@ function PastWords({ todayId }: { todayId: number }) {
           <div ref={panel} className="sticky top-12 max-h-[calc(100vh-3rem)] overflow-y-auto py-6">
             {active && (
               <>
-                <h3 className="mb-4 font-serif text-2xl font-bold">{active.word}</h3>
+                <h3 className="mb-4 text-2xl font-bold">{active.word}</h3>
                 <WordBody word={active} />
               </>
             )}
@@ -173,7 +173,7 @@ export default function Words() {
         <p className="text-sm text-gray-600" lang="en">
           <time dateTime={today.date}>{formatWordDate(today.date)}</time>
         </p>
-        <h2 className="mb-6 mt-2 break-words font-serif text-4xl font-bold md:text-5xl">{today.word.word}</h2>
+        <h2 className="mb-6 mt-2 break-words text-4xl font-bold md:text-5xl">{today.word.word}</h2>
         <WordBody word={today.word} />
       </article>
       <PastWords todayId={today.word.id} />

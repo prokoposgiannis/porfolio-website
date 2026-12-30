@@ -7,6 +7,16 @@
   font-style: normal;
   font-display: block;
 }
+
+/* MyHand has a small x-height, so body text uses a scaled copy to stay readable at normal sizes. */
+@font-face {
+  font-family: "MyHand Text";
+  src: url("../assets/fonts/MyHand-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 165%;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -26,7 +36,15 @@ body {
 body {
   color: rgb(var(--foreground-rgb));
   background-color: rgb(var(--background-rgb));
+  font-family: "MyHand Text", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* MyHand has no Greek letters; without this, only the digits and punctuation would be handwritten. */
+:lang(el) {
   font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+:lang(el) :lang(en) {
+  font-family: "MyHand Text", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer utilities {
