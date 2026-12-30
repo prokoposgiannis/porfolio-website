@@ -332,24 +332,13 @@
         }
       }
     },
-    "/api/words/{id}/image.jpg": {
+    "/api/words/image.jpg": {
       "get": {
         "tags": [
           "Words"
         ],
-        "summary": "The word's story image.",
+        "summary": "The image being published right now, if any.",
         "operationId": "GetWordImage",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
         "responses": {
           "404": {
             "description": "Not Found"
@@ -370,19 +359,8 @@
         "tags": [
           "Words"
         ],
-        "summary": "Stores the word's story image.",
+        "summary": "Keeps one image in memory for an hour, for Instagram to download.",
         "operationId": "PutWordImage",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "image/jpeg": {
@@ -407,9 +385,6 @@
                 }
               }
             }
-          },
-          "404": {
-            "description": "Not Found"
           },
           "429": {
             "description": "Too Many Requests",

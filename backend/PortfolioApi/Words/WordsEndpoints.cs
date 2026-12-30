@@ -5,13 +5,14 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 
 namespace PortfolioApi.Words;
 
 public class WordsOptions
 {
-    /// <summary>Folder with words.db and the images. In production it is a volume, so it survives deployments.</summary>
+    /// <summary>Folder with words.db. In production it is a volume, so it survives deployments.</summary>
     public string DataPath { get; set; } = "Data/words";
 
     /// <summary>Bearer token for the write endpoints. Set via user-secrets / env var; while empty, writes are rejected.</summary>
@@ -42,6 +43,8 @@ public static class WordsEndpoints
     private const int RequestsPerMinute = 30;
     private const int MaxPageSize = 50;
     private const int MaxImageBytes = 2 * 1024 * 1024;
+    private const string ImageCacheKey = "words-image";
+    private static readonly TimeSpan ImageLifetime = TimeSpan.FromHours(1);
 
     // The publishing script sends many requests in a row, so a valid key has no limit.
     public static RateLimitPartition<string> RateLimit(HttpContext http) => HasValidApiKey(http)
@@ -53,13 +56,14 @@ public static class WordsEndpoints
     public static void AddWords(this WebApplicationBuilder builder)
     {
         builder.Services.Configure<WordsOptions>(builder.Configuration.GetSection("Words"));
+        builder.Services.AddMemoryCache();
         builder.Services.AddDbContext<WordsDbContext>((services, options) =>
             options.UseSqlite($"Data Source={Path.Combine(DataPath(services), "words.db")}"));
     }
 
     public static async Task InitializeWordsAsync(this WebApplication app)
     {
-        Directory.CreateDirectory(Path.Combine(DataPath(app.Services), "images"));
+        Directory.CreateDirectory(DataPath(app.Services));
         using var scope = app.Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<WordsDbContext>().Database.EnsureCreatedAsync();
     }
@@ -74,13 +78,13 @@ public static class WordsEndpoints
         read.MapGet("/", GetWords).WithName("GetWords").WithSummary("Published words, newest first, up to 50 per page.").ProducesValidationProblem();
         read.MapGet("/today", GetToday).WithName("GetWordOfTheDay").WithSummary("The current word of the day.");
         read.MapGet("/{id:int}", GetWord).WithName("GetWord").WithSummary("One word.");
-        read.MapGet("/{id:int}/image.jpg", GetImage).WithName("GetWordImage").WithSummary("The word's story image.");
+        read.MapGet("/image.jpg", GetImage).WithName("GetWordImage").WithSummary("The image being published right now, if any.");
 
         var write = words.MapGroup("")
             .AddEndpointFilter(RequireApiKey)
             .ProducesProblem(StatusCodes.Status401Unauthorized);
         write.MapPut("/{id:int}", PutWord).WithName("PutWord").WithSummary("Creates or replaces a word.").ProducesValidationProblem();
-        write.MapPut("/{id:int}/image.jpg", PutImage).WithName("PutWordImage").WithSummary("Stores the word's story image.")
+        write.MapPut("/image.jpg", PutImage).WithName("PutWordImage").WithSummary("Keeps one image in memory for an hour, for Instagram to download.")
             .Accepts<byte[]>("image/jpeg")
             .WithMetadata(new RequestSizeLimitAttribute(MaxImageBytes));
         write.MapPut("/today", PutToday).WithName("PutWordOfTheDay").WithSummary("Sets the word of the day.");
@@ -112,11 +116,8 @@ public static class WordsEndpoints
         return word is null ? TypedResults.NotFound() : TypedResults.Ok(WordDto.From(word));
     }
 
-    private static Results<PhysicalFileHttpResult, NotFound> GetImage(int id, IServiceProvider services)
-    {
-        var path = ImagePath(services, id);
-        return File.Exists(path) ? TypedResults.PhysicalFile(path, "image/jpeg") : TypedResults.NotFound();
-    }
+    private static Results<FileContentHttpResult, NotFound> GetImage(IMemoryCache cache) =>
+        cache.TryGetValue(ImageCacheKey, out byte[]? image) ? TypedResults.File(image!, "image/jpeg") : TypedResults.NotFound();
 
     private static async Task<Results<Ok<WordDto>, Created<WordDto>>> PutWord(
         int id, PutWordRequest request, WordsDbContext db, CancellationToken ct)
@@ -139,25 +140,15 @@ public static class WordsEndpoints
         return isNew ? TypedResults.Created($"/api/words/{id}", dto) : TypedResults.Ok(dto);
     }
 
-    private static async Task<Results<NoContent, NotFound, ProblemHttpResult>> PutImage(
-        int id, HttpRequest request, WordsDbContext db, IServiceProvider services, CancellationToken ct)
+    // Instagram only accepts a public URL, so the image waits here until it is downloaded. It is never written to disk.
+    private static async Task<Results<NoContent, ProblemHttpResult>> PutImage(HttpRequest request, IMemoryCache cache, CancellationToken ct)
     {
         if (request.ContentType != "image/jpeg")
             return TypedResults.Problem("The image must be image/jpeg.", statusCode: StatusCodes.Status415UnsupportedMediaType);
-        if (!await db.Words.AnyAsync(w => w.Id == id, ct)) return TypedResults.NotFound();
 
-        // Written aside and moved, so a failed upload never leaves half an image.
-        var path = ImagePath(services, id);
-        var temporary = $"{path}.{Guid.NewGuid():N}.tmp";
-        try
-        {
-            await using (var file = File.Create(temporary)) await request.Body.CopyToAsync(file, ct);
-            File.Move(temporary, path, overwrite: true);
-        }
-        finally
-        {
-            File.Delete(temporary);
-        }
+        using var image = new MemoryStream();
+        await request.Body.CopyToAsync(image, ct);
+        cache.Set(ImageCacheKey, image.ToArray(), ImageLifetime);
         return TypedResults.NoContent();
     }
 
@@ -190,7 +181,4 @@ public static class WordsEndpoints
     private static string DataPath(IServiceProvider services) => Path.GetFullPath(
         services.GetRequiredService<IOptions<WordsOptions>>().Value.DataPath,
         services.GetRequiredService<IWebHostEnvironment>().ContentRootPath);
-
-    private static string ImagePath(IServiceProvider services, int id) =>
-        Path.Combine(DataPath(services), "images", $"{id}.jpg");
 }

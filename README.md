@@ -36,7 +36,7 @@ npm run dev                    # http://localhost:4321
 The SQLite database (`backend/PortfolioApi/Data/portfolio.db`) is created and seeded
 from `Data/projects.seed.json` on first run.
 
-Words are kept in their own database and images folder (`Data/words/`), which start empty. The `smarterByWords-v2`
+Words are kept in their own database (`Data/words/`), which starts empty. The `smarterByWords-v2`
 script fills them through the API (`dotnet run publish.cs -- --sync`).
 
 ## Configuration

@@ -91,16 +91,16 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/words/{id}/image.jpg": {
+    "/api/words/image.jpg": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** The word's story image. */
+        /** The image being published right now, if any. */
         get: operations["GetWordImage"];
-        /** Stores the word's story image. */
+        /** Keeps one image in memory for an hour, for Instagram to download. */
         put: operations["PutWordImage"];
         post?: never;
         delete?: never;
@@ -496,9 +496,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -525,9 +523,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody: {
@@ -551,13 +547,6 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
             /** @description Too Many Requests */
             429: {
