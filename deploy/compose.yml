@@ -12,8 +12,11 @@ services:
       ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
       PublicBaseUrl: https://portfolio-api.giannisprokopos.com
       Logging__LogLevel__Microsoft.EntityFrameworkCore: Warning
+      Words__DataPath: /data
       Cors__AllowedOrigins__0: https://giannisprokopos.com
       Cors__AllowedOrigins__1: https://www.giannisprokopos.com
+    volumes:
+      - words:/data
     networks: [web]
     mem_limit: 256m
     healthcheck:
@@ -21,6 +24,9 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+
+volumes:
+  words:
 
 networks:
   web:

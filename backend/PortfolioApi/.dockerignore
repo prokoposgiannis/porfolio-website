@@ -1,5 +1,6 @@
 bin/
 obj/
+Data/words/
 Data/*.db
 Data/*.db-shm
 Data/*.db-wal

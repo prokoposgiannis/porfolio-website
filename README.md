@@ -5,10 +5,10 @@ Personal portfolio website.
 | Folder | What | Stack |
 |---|---|---|
 | [`frontend/`](frontend) | The website | Astro 7, TypeScript 6, React 19 (islands), Tailwind CSS 3 |
-| [`backend/`](backend) | API for projects and the contact form | .NET 11 Minimal API, EF Core + SQLite, Resend |
+| [`backend/`](backend) | API for projects, words and the contact form | .NET 11 Minimal API, EF Core + SQLite, Resend |
 
 The frontend is a static site: project pages are generated at build time from the API.
-The contact form posts to the API from the browser.
+The contact form and the words page (`/articles/words`) call the API from the browser.
 
 ## Requirements
 
@@ -36,6 +36,9 @@ npm run dev                    # http://localhost:4321
 The SQLite database (`backend/PortfolioApi/Data/portfolio.db`) is created and seeded
 from `Data/projects.seed.json` on first run.
 
+Words are kept in their own database and images folder (`Data/words/`), which start empty. The `smarterByWords-v2`
+script fills them through the API (`dotnet run publish.cs -- --sync`).
+
 ## Configuration
 
 API secrets are kept out of the repo (user-secrets locally, environment variables in production):
@@ -44,9 +47,10 @@ API secrets are kept out of the repo (user-secrets locally, environment variable
 cd backend/PortfolioApi
 dotnet user-secrets set Resend:ApiToken "<resend api key>"
 dotnet user-secrets set Email:AdminTo "<where contact messages go>"
+dotnet user-secrets set Words:ApiKey "<key for publishing words>"
 ```
 
-Production env vars: `Resend__ApiToken`, `Email__AdminTo`. Other settings are in
+Production env vars: `Resend__ApiToken`, `Email__AdminTo`, `Words__ApiKey` (without it, publishing words is rejected). Other settings are in
 `backend/PortfolioApi/appsettings.json` (`Email:From` must be on a domain verified in Resend).
 
 Frontend: `PUBLIC_API_URL`, defaults to `http://localhost:5080` in dev. Production builds use the live API
@@ -96,5 +100,5 @@ Then, to deploy the last commit:
 deploy/deploy.sh
 ```
 
-The database is recreated from `projects.seed.json` in every new container, so to change projects,
-edit the seed, commit and deploy.
+The projects database is recreated from `projects.seed.json` in every new container, so to change projects,
+edit the seed, commit and deploy. Words live in the `words` Docker volume and survive deployments.

@@ -18,15 +18,15 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 
 <PageLayout title={title} description={description}>
   <div class="flex flex-col flex-grow min-w-0 mt-20 mb-12 mx-6 md:mx-auto md:w-full md:max-w-5xl md:px-6">
-    <nav aria-label="Article sections" class="flex flex-wrap justify-center gap-x-8 gap-y-2 pb-10 text-lg text-gray-600">
+    <nav aria-label="Article sections" class="flex flex-wrap justify-center gap-x-8 gap-y-2 pb-10 font-hand text-2xl text-gray-600">
       {
         sections.map((s) => (
           <a
             href={s.href}
             aria-current={path === s.href ? "page" : undefined}
             class:list={[
-              "border-b-2 pb-1 hover:text-gray-900",
-              path === s.href ? "border-gray-900 font-bold text-gray-900" : "border-transparent",
+              "transition-transform duration-100 hover:scale-110 hover:text-gray-900",
+              path === s.href && "text-gray-900 underline decoration-2 underline-offset-4",
             ]}
           >
             {s.label}

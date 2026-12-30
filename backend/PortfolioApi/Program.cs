@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using PortfolioApi.Contact;
 using PortfolioApi.Data;
+using PortfolioApi.Words;
 using Resend;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +20,8 @@ builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email
 builder.Services.AddHttpClient<ResendClient>();
 builder.Services.Configure<ResendClientOptions>(o => o.ApiToken = builder.Configuration["Resend:ApiToken"] ?? "");
 builder.Services.AddTransient<IResend, ResendClient>();
+
+builder.AddWords();
 
 builder.Services.AddValidation();
 
@@ -39,6 +42,7 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 await SeedData.InitializeAsync(app.Services, app.Environment);
+await app.InitializeWordsAsync();
 
 if (app.Environment.IsDevelopment())
 {
@@ -74,6 +78,7 @@ api.MapGet("/{slug}", async Task<Results<Ok<ProjectDto>, NotFound>> (string slug
 .WithName("GetProjectBySlug")
 .WithSummary("One project by its URL slug (nextUrl).");
 
+app.MapWordsEndpoints();
 app.MapContactEndpoints();
 
 app.Run();
