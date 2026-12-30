@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -37,8 +38,17 @@ public record PutWordOfTheDayRequest(int WordId, DateOnly Date);
 
 public static class WordsEndpoints
 {
+    public const string RateLimitPolicy = "words";
+    private const int RequestsPerMinute = 30;
     private const int MaxPageSize = 50;
     private const int MaxImageBytes = 2 * 1024 * 1024;
+
+    // The publishing script sends many requests in a row, so a valid key has no limit.
+    public static RateLimitPartition<string> RateLimit(HttpContext http) => HasValidApiKey(http)
+        ? RateLimitPartition.GetNoLimiter("publisher")
+        : RateLimitPartition.GetFixedWindowLimiter(
+            http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = RequestsPerMinute, Window = TimeSpan.FromMinutes(1) });
 
     public static void AddWords(this WebApplicationBuilder builder)
     {
@@ -56,13 +66,17 @@ public static class WordsEndpoints
 
     public static void MapWordsEndpoints(this IEndpointRouteBuilder app)
     {
-        var read = app.MapGroup("/api/words").WithTags("Words");
+        var words = app.MapGroup("/api/words").WithTags("Words")
+            .RequireRateLimiting(RateLimitPolicy)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        var read = words.MapGroup("");
         read.MapGet("/", GetWords).WithName("GetWords").WithSummary("Published words, newest first, up to 50 per page.").ProducesValidationProblem();
         read.MapGet("/today", GetToday).WithName("GetWordOfTheDay").WithSummary("The current word of the day.");
         read.MapGet("/{id:int}", GetWord).WithName("GetWord").WithSummary("One word.");
         read.MapGet("/{id:int}/image.jpg", GetImage).WithName("GetWordImage").WithSummary("The word's story image.");
 
-        var write = app.MapGroup("/api/words").WithTags("Words")
+        var write = words.MapGroup("")
             .AddEndpointFilter(RequireApiKey)
             .ProducesProblem(StatusCodes.Status401Unauthorized);
         write.MapPut("/{id:int}", PutWord).WithName("PutWord").WithSummary("Creates or replaces a word.").ProducesValidationProblem();
@@ -160,14 +174,17 @@ public static class WordsEndpoints
         return TypedResults.NoContent();
     }
 
-    private static async ValueTask<object?> RequireApiKey(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    private static async ValueTask<object?> RequireApiKey(EndpointFilterInvocationContext context, EndpointFilterDelegate next) =>
+        HasValidApiKey(context.HttpContext)
+            ? await next(context)
+            : TypedResults.Problem(statusCode: StatusCodes.Status401Unauthorized);
+
+    private static bool HasValidApiKey(HttpContext http)
     {
-        var http = context.HttpContext;
         var key = http.RequestServices.GetRequiredService<IOptionsMonitor<WordsOptions>>().CurrentValue.ApiKey;
-        var authorized = !string.IsNullOrWhiteSpace(key) && CryptographicOperations.FixedTimeEquals(
+        return !string.IsNullOrWhiteSpace(key) && CryptographicOperations.FixedTimeEquals(
             SHA256.HashData(Encoding.UTF8.GetBytes(http.Request.Headers.Authorization.ToString())),
             SHA256.HashData(Encoding.UTF8.GetBytes($"Bearer {key}")));
-        return authorized ? await next(context) : TypedResults.Problem(statusCode: StatusCodes.Status401Unauthorized);
     }
 
     private static string DataPath(IServiceProvider services) => Path.GetFullPath(

@@ -33,6 +33,7 @@ builder.Services.AddRateLimiter(options =>
         RateLimitPartition.GetFixedWindowLimiter(
             http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10) }));
+    options.AddPolicy(WordsEndpoints.RateLimitPolicy, WordsEndpoints.RateLimit);
 });
 
 // The default also accepts "1" strings, which shows up as integer|string in the OpenAPI spec.
