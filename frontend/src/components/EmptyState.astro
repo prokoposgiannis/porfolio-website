@@ -1,0 +1,11 @@
+---
+export type EmptyType = "articles" | "words";
+
+interface Props {
+  emptyType?: EmptyType;
+}
+
+const { emptyType } = Astro.props;
+---
+
+<p class="pb-6 text-center">No {emptyType ?? "content here"}, yet 🤓</p>

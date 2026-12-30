@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
+import handFont from "@/assets/fonts/MyHand-Regular.woff2?url";
 
 interface Props {
   title?: string | undefined;
@@ -24,6 +25,7 @@ const image = new URL("/og.png", Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href={handFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <link rel="canonical" href={url} />
     <link rel="sitemap" href="/sitemap-index.xml" />

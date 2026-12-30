@@ -1,0 +1,26 @@
+---
+import { splitSenses, type Word } from "@/lib/words";
+
+interface Props {
+  word: Word;
+}
+
+const { definition, note, source } = Astro.props.word.data;
+---
+
+<div class="flex flex-col gap-3 text-gray-900">
+  {splitSenses(definition).map((sense) => <p>{sense}</p>)}
+</div>
+{note && <p class="mt-6 border-l-4 border-gray-400 pl-4 text-gray-700">{note}</p>}
+{
+  source && (
+    <a
+      href={source}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-6 inline-block text-gray-700 underline underline-offset-4 hover:text-gray-900"
+    >
+      πηγή
+    </a>
+  )
+}

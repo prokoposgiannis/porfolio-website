@@ -14,4 +14,16 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+const words = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/words" }),
+  schema: z.object({
+    word: z.string(),
+    definition: z.string(),
+    note: z.string().optional(),
+    source: z.url().optional(),
+    date: z.coerce.date(),
+    image: z.string().optional(),
+  }),
+});
+
+export const collections = { articles, words };
