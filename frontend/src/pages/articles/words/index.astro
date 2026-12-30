@@ -1,9 +1,12 @@
 ---
 import ArticlesLayout from "@/layouts/ArticlesLayout.astro";
 import Words from "@/components/Words";
+
+const description = "A different, rare or interesting Greek word with its definition, each day.";
 ---
 
-<ArticlesLayout title="Words | john prokopos" description="A rare or interesting Greek word, one each day.">
-  <h1 class="sr-only">Words</h1>
+<ArticlesLayout title="Greek words | john prokopos" description={description}>
+  <h1 class="sr-only">Greek words</h1>
+  <p class="pb-12 text-center text-balance text-xl text-gray-700">{description} Past words are further down.</p>
   <Words client:load />
 </ArticlesLayout>
