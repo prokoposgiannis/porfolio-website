@@ -18,6 +18,23 @@
   },
   {
     "index": 1,
+    "nextUrl": "wwweat",
+    "title": "wwweat",
+    "status": "active",
+    "summary": "An iPhone app where families, housemates or a dietitian plan the week's food together. Available on the App Store.",
+    "tools": "Swift, SwiftUI, WidgetKit, App Intents, C# (ASP.NET Core, .NET 10), EF Core, PostgreSQL, Apple Push Notification service, Resend, Docker",
+    "imageUrls": [
+      "/images/wwweat.jpg"
+    ],
+    "fullDescription": [
+      "An iPhone app that answers the daily question \"what will we eat?\". Families, couples and housemates plan the week's food together, and a dietitian can join a group and build the meals from their own phone. Everyone in the group sees the same plan.",
+      "Each day is a card with as many dishes as you like, along with who is cooking and the recipe steps to tick off. Dishes are saved and suggested the next time you add one. Notifications tell you when a new dish is added or when it is your turn to cook, and a widget shows today's food on the Home Screen and the Lock Screen.",
+      "The app is written natively in SwiftUI, in English and Greek, without third-party SDKs, ads or tracking. It talks to a C# API with a PostgreSQL database, which runs on my own server. The first version was made with React Native and Expo.",
+      "App Store: https://apps.apple.com/app/id6853152499"
+    ]
+  },
+  {
+    "index": 2,
     "nextUrl": "rally-counter",
     "title": "Rally Counter",
     "status": "active",
@@ -33,7 +50,7 @@
     ]
   },
   {
-    "index": 2,
+    "index": 3,
     "nextUrl": "room-vocab",
     "title": "Room Vocab",
     "status": "active",
@@ -47,7 +64,7 @@
     ]
   },
   {
-    "index": 3,
+    "index": 4,
     "nextUrl": "smarter-by-words",
     "title": "Smarter by Words",
     "status": "active",
@@ -66,7 +83,7 @@
     ]
   },
   {
-    "index": 4,
+    "index": 5,
     "nextUrl": "sans-ce-marat",
     "title": "Sans ce Marat",
     "status": "discontinued",
@@ -83,7 +100,7 @@
     ]
   },
   {
-    "index": 5,
+    "index": 6,
     "nextUrl": "chatty-john",
     "title": "Chatty John",
     "status": "discontinued",

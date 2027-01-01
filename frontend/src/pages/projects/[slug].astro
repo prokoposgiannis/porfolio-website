@@ -15,6 +15,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const splitLinks = (text: string) => text.split(/(https?:\/\/[^\s,]+)/);
 ---
 
 <PageLayout title={`${project.title} | john prokopos`} description={project.summary}>
@@ -37,7 +39,19 @@ const { project } = Astro.props;
     <div class="relative pl-4 flex flex-col w-full">
       <h1 class="text-xl font-bold">{project.title}</h1>
       <div class="mt-4">
-        {project.fullDescription.map((p) => <p class="text-justify pb-6">{p}</p>)}
+        {
+          project.fullDescription.map((p) => (
+            <p class="text-justify pb-6">
+              {splitLinks(p).map((part) =>
+                /^https?:/.test(part) ? (
+                  <a href={part} target="_blank" rel="noopener noreferrer" class="underline break-words hover:text-gray-600">{part}</a>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
+          ))
+        }
       </div>
       <p class="italic text-gray-700">
         <strong>Tools used:</strong>{" "}{project.tools}
