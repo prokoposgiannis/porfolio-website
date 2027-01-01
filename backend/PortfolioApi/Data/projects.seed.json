@@ -1,23 +1,6 @@
 [
   {
     "index": 0,
-    "nextUrl": "portfolio-website",
-    "title": "Portfolio Website",
-    "status": "active",
-    "summary": "A website showcasing my active and past projects, serving as my portfolio.",
-    "tools": "TypeScript, Astro, React, Tailwind, C# (.NET Minimal API), EF Core, SQLite, OpenAPI, Resend",
-    "imageUrls": [
-      "/images/portfolio.png"
-    ],
-    "fullDescription": [
-      "This website showcases my active and past projects, serving as my portfolio, along with articles on what I learn while building them.",
-      "The frontend is a static Astro site written in TypeScript: pages are generated at build time, and React is loaded only where something is interactive, such as this carousel and the contact form. The data comes from a small C# Minimal API backed by SQLite, which also sends the contact form emails.",
-      "The API publishes an OpenAPI spec on every build and the frontend types are generated from it, so both sides always agree on the shape of the data.",
-      "GitHub repository: https://github.com/prokoposgiannis/porfolio-website"
-    ]
-  },
-  {
-    "index": 1,
     "nextUrl": "wwweat",
     "title": "wwweat",
     "status": "active",
@@ -31,6 +14,25 @@
       "Each day is a card with as many dishes as you like, along with who is cooking and the recipe steps to tick off. Dishes are saved and suggested the next time you add one. Notifications tell you when a new dish is added or when it is your turn to cook, and a widget shows today's food on the Home Screen and the Lock Screen.",
       "The app is written natively in SwiftUI, in English and Greek, without third-party SDKs, ads or tracking. It talks to a C# API with a PostgreSQL database, which runs on my own server. The first version was made with React Native and Expo.",
       "App Store: https://apps.apple.com/app/id6853152499"
+    ]
+  },
+  {
+    "index": 1,
+    "nextUrl": "smarter-by-words",
+    "title": "Smarter by Words",
+    "status": "active",
+    "summary": "A different, rare or interesting Greek word with its definition, every day, on this website, Instagram and TikTok.",
+    "tools": "C# (.NET 10), SkiaSharp, Swift, AVFoundation, Buffer API (Instagram and TikTok), launchd, .NET Minimal API, SQLite, Astro, React",
+    "imageUrls": [
+      "/images/smarter-by-words.jpg"
+    ],
+    "fullDescription": [
+      "A different, rare or interesting Greek word with its definition, every day. Each new word appears on the Greek words page of this website and as a story on an Instagram account with over 180 followers. The next day it is also posted there as a Reel, and every Sunday a post gathers the words of the week. A video with a word is uploaded to TikTok every day too.",
+      "The whole process is automated. Every evening a scheduled C# script selects the next word in line, draws the images and the video frames with SkiaSharp, and turns the frames into a video with music through a small Swift encoder. It sends the word to the API of this website and publishes the rest to Instagram and TikTok through Buffer. If something fails, it tries again and repeats only what was not published.",
+      "This is the second version of the project. The first one was a React website with a Node.js engine on Firebase, which published only an Instagram story.",
+      "Instagram: https://www.instagram.com/smarter_bywords",
+      "TikTok: https://www.tiktok.com/@smarter_bywords",
+      "GitHub: https://github.com/prokoposgiannis/smarterByWords"
     ]
   },
   {
@@ -51,6 +53,23 @@
   },
   {
     "index": 3,
+    "nextUrl": "portfolio-website",
+    "title": "Portfolio Website",
+    "status": "active",
+    "summary": "A website showcasing my active and past projects, serving as my portfolio.",
+    "tools": "TypeScript, Astro, React, Tailwind, C# (.NET Minimal API), EF Core, SQLite, OpenAPI, Resend",
+    "imageUrls": [
+      "/images/portfolio.png"
+    ],
+    "fullDescription": [
+      "This website showcases my active and past projects, serving as my portfolio, along with articles on what I learn while building them.",
+      "The frontend is a static Astro site written in TypeScript: pages are generated at build time, and React is loaded only where something is interactive, such as this carousel and the contact form. The data comes from a small C# Minimal API backed by SQLite, which also sends the contact form emails.",
+      "The API publishes an OpenAPI spec on every build and the frontend types are generated from it, so both sides always agree on the shape of the data.",
+      "GitHub repository: https://github.com/prokoposgiannis/porfolio-website"
+    ]
+  },
+  {
+    "index": 4,
     "nextUrl": "room-vocab",
     "title": "Room Vocab",
     "status": "active",
@@ -61,25 +80,6 @@
       "A mixed reality app for Meta Quest 3 and 3S that teaches you vocabulary in a foreign language from the objects in your own room. You look at an object, pinch, and its name appears above it in the language you are learning, with its article, the translation and an example sentence, which you also hear.",
       "Object detection runs on the headset itself (YOLO) and the voices are pre-recorded, so the core of the app needs no server and has no cost per user. Your progress for each word is kept on the headset, ready for spaced-repetition quizzes.",
       "This project is in progress."
-    ]
-  },
-  {
-    "index": 4,
-    "nextUrl": "smarter-by-words",
-    "title": "Smarter by Words",
-    "status": "active",
-    "summary": "A different, rare or interesting Greek word with its definition, every day, on this website, Instagram and TikTok.",
-    "tools": "C# (.NET 10), SkiaSharp, Swift, AVFoundation, Buffer API (Instagram and TikTok), launchd, .NET Minimal API, SQLite, Astro, React",
-    "imageUrls": [
-      "/images/smarter-by-words.jpg"
-    ],
-    "fullDescription": [
-      "A different, rare or interesting Greek word with its definition, every day. Each new word appears on the Greek words page of this website and as a story on an Instagram account with over 180 followers. The next day it is also posted there as a Reel, and every Sunday a post gathers the words of the week. A video with a word is uploaded to TikTok every day too.",
-      "The whole process is automated. Every evening a scheduled C# script selects the next word in line, draws the images and the video frames with SkiaSharp, and turns the frames into a video with music through a small Swift encoder. It sends the word to the API of this website and publishes the rest to Instagram and TikTok through Buffer. If something fails, it tries again and repeats only what was not published.",
-      "This is the second version of the project. The first one was a React website with a Node.js engine on Firebase, which published only an Instagram story.",
-      "Instagram: https://www.instagram.com/smarter_bywords",
-      "TikTok: https://www.tiktok.com/@smarter_bywords",
-      "GitHub: https://github.com/prokoposgiannis/smarterByWords"
     ]
   },
   {
