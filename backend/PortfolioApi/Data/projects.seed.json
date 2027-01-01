@@ -50,16 +50,19 @@
     "index": 3,
     "nextUrl": "smarter-by-words",
     "title": "Smarter by Words",
-    "status": "discontinued",
-    "summary": "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers.",
-    "tools": "React, Node.js, Node-Canvas, instagram-private-api, Firebase's tools (Firestore, Firebase storage, scheduled functions and Firebase hosting)",
+    "status": "active",
+    "summary": "A different, rare or interesting Greek word with its definition, every day, on this website, Instagram and TikTok.",
+    "tools": "C# (.NET 10), SkiaSharp, Swift, AVFoundation, Buffer API (Instagram and TikTok), launchd, .NET Minimal API, SQLite, Astro, React",
     "imageUrls": [
-      "/images/smbw.jpg"
+      "/images/smarter-by-words.jpg"
     ],
     "fullDescription": [
-      "This project features a minimal React website that presents a different, rare, or interesting Greek word with its definition each day. The word is then uploaded as a story on an Instagram account, which currently has over 180 active followers (https://www.instagram.com/smarter_bywords/).",
-      "The key process is fully automated and server-side, using a Node.js engine. Every day at 05:00 AM, a scheduled function is triggered. This function selects the next word in line, fetches the necessary components (word details and a background image stored in Firebase), creates the final image using Node-Canvas, and uploads it to Instagram via the instagram-private-api library.",
-      "GitHub repository: https://github.com/prokoposgiannis/smarterByWords"
+      "A different, rare or interesting Greek word with its definition, every day. Each new word appears on the Greek words page of this website and as a story on an Instagram account with over 180 followers. The next day it is also posted there as a Reel, and every Sunday a post gathers the words of the week. A video with a word is uploaded to TikTok every day too.",
+      "The whole process is automated. Every evening a scheduled C# script selects the next word in line, draws the images and the video frames with SkiaSharp, and turns the frames into a video with music through a small Swift encoder. It sends the word to the API of this website and publishes the rest to Instagram and TikTok through Buffer. If something fails, it tries again and repeats only what was not published.",
+      "This is the second version of the project. The first one was a React website with a Node.js engine on Firebase, which published only an Instagram story.",
+      "Instagram: https://www.instagram.com/smarter_bywords",
+      "TikTok: https://www.tiktok.com/@smarter_bywords",
+      "GitHub: https://github.com/prokoposgiannis/smarterByWords"
     ]
   },
   {
